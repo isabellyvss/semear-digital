@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Semear Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+    <span class="logo"><span class="leaf" aria-hidden="true"></span>Semear Digital</span>
+    <button id="btn-sair" class="link hidden" type="button">Sair</button>
+</header>
+
+<main>
+    <!-- Login -->
+    <section id="tela-login" class="tela">
+        <h1>Entrar</h1>
+        <form id="form-login">
+            <label for="usuario">Usuário</label>
+            <input id="usuario" autocomplete="username" required>
+            <label for="senha">Senha</label>
+            <input id="senha" type="password" autocomplete="current-password" required>
+            <button class="btn primary" type="submit">Entrar</button>
+            <p id="erro-login" class="alert block hidden" role="alert"></p>
+        </form>
+    </section>
+
+    <!-- Tela 1: Início -->
+    <section id="tela-inicio" class="tela hidden">
+        <h1>Olá, <span id="nome-usuario"></span></h1>
+        <div id="alerta-estoque" class="alert warn hidden" role="status"></div>
+        <button class="btn primary" type="button" data-ir="tela-entrega">➕ Registrar entrega</button>
+        <button class="btn secondary" type="button" data-ir="tela-estoque">📦 Estoque</button>
+    </section>
+
+    <!-- Tela 2: Registrar entrega -->
+    <section id="tela-entrega" class="tela hidden">
+        <button class="link" type="button" data-ir="tela-inicio">← Início</button>
+        <h1>Registrar entrega</h1>
+        <label for="busca">Buscar família (nome ou telefone)</label>
+        <input id="busca" autocomplete="off" placeholder="Digite pelo menos 3 letras">
+        <p id="info-busca" class="small"></p>
+        <ul id="lista-familias" class="lista"></ul>
+        <div id="confirmacao" class="sheet hidden">
+            <p class="small">Confirmar entrega para:</p>
+            <p id="nome-confirmacao" class="destaque"></p>
+            <button id="btn-confirmar" class="btn primary" type="button">✔ Confirmar entrega</button>
+            <button id="btn-cancelar" class="btn secondary" type="button">Cancelar</button>
+        </div>
+    </section>
+
+    <!-- Tela 3: Resultado -->
+    <section id="tela-resultado" class="tela hidden">
+        <h1>Resultado</h1>
+        <div id="resultado" role="status"></div>
+        <button class="btn primary" type="button" data-ir="tela-entrega">➡ Próxima família</button>
+        <button class="btn secondary" type="button" data-ir="tela-inicio">Início</button>
+    </section>
+
+    <!-- Estoque -->
+    <section id="tela-estoque" class="tela hidden">
+        <button class="link" type="button" data-ir="tela-inicio">← Início</button>
+        <h1>Estoque</h1>
+        <ul id="lista-itens" class="lista"></ul>
+    </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
