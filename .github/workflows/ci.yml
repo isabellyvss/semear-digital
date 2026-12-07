@@ -25,12 +25,19 @@ jobs:
       - name: Compilar e rodar testes unitários e de integração
         run: mvn -B verify
 
+      - name: Resumo da cobertura de testes (JaCoCo)
+        run: |
+          awk -F, 'NR>1 {miss+=$8; cov+=$9} END {printf "Cobertura de linhas: %.1f%% (%d de %d linhas)\n", 100*cov/(miss+cov), cov, miss+cov}' target/site/jacoco/jacoco.csv
+          awk -F, 'NR>1 {miss+=$4; cov+=$5} END {printf "Cobertura de instrucoes: %.1f%%\n", 100*cov/(miss+cov)}' target/site/jacoco/jacoco.csv
+
       - name: Publicar relatórios dos testes
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: relatorios-de-testes
-          path: target/surefire-reports/
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
 
       - name: Publicar o pacote da aplicação (jar)
         uses: actions/upload-artifact@v4
