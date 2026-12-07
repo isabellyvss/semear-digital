@@ -1,0 +1,47 @@
+name: Evidências de funcionamento
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ evidencias/capturas ]
+    paths-ignore: [ 'evidencias/**' ]
+
+permissions:
+  contents: write
+
+jobs:
+  capturas:
+    name: Sobe o sistema e gera capturas de tela
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Empacotar a aplicação
+        run: mvn -B -q package -DskipTests
+      - name: Iniciar a aplicação
+        run: |
+          nohup java -jar target/semear-digital-*.jar > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:8080/ && break; sleep 2; done
+      - name: Instalar Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Gerar capturas
+        run: |
+          mkdir -p evidencias
+          node e2e/capturas.mjs
+      - name: Salvar capturas no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evidencias/*.png
+          git commit -m "docs: capturas de tela do sistema em funcionamento [skip ci]" || echo "sem mudanças"
+          git push
