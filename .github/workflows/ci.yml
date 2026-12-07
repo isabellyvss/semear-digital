@@ -31,3 +31,9 @@ jobs:
         with:
           name: relatorios-de-testes
           path: target/surefire-reports/
+
+      - name: Publicar o pacote da aplicação (jar)
+        uses: actions/upload-artifact@v4
+        with:
+          name: semear-digital-jar
+          path: target/semear-digital-*.jar
