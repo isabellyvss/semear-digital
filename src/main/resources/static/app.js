@@ -82,6 +82,8 @@ function limparBusca() {
     $('lista-familias').replaceChildren();
     $('info-busca').textContent = '';
     $('confirmacao').classList.add('hidden');
+    // Ajuste da 1ª validação: o cursor já fica no campo de busca para atender a próxima família.
+    setTimeout(() => $('busca').focus(), 0);
 }
 
 $('busca').addEventListener('input', () => {
@@ -107,7 +109,7 @@ async function buscar(termo) {
         const b = el('button');
         b.type = 'button';
         const info = el('span');
-        info.append(el('strong', f.nomeResponsavel), el('br'), el('span', f.telefone, 'small'));
+        info.append(el('strong', f.nomeResponsavel), el('br'), el('span', (f.bairro ? f.bairro + ' · ' : '') + f.telefone, 'small'));
         const tag = f.disponivel
             ? el('span', '✔ Disponível', 'tag g')
             : el('span', '⚠ Retirou ' + new Date(f.ultimaRetiradaNoMes).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), 'tag o');

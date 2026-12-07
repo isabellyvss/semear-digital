@@ -34,11 +34,23 @@ public final class Dtos {
             @AssertTrue(message = "é obrigatório registrar o consentimento") boolean consentimentoLgpd) {
     }
 
-    public record FamiliaResumo(Long id, String nomeResponsavel, String telefone, String endereco,
+    /**
+     * Resumo exibido na busca. Mostra só o bairro (não o endereço completo), para diferenciar
+     * famílias com nomes parecidos sem expor dados desnecessários (ajuste da 1ª validação).
+     */
+    public record FamiliaResumo(Long id, String nomeResponsavel, String telefone, String bairro,
                                 boolean disponivel, LocalDateTime ultimaRetiradaNoMes) {
         public static FamiliaResumo de(Familia f, LocalDateTime ultimaRetirada) {
             return new FamiliaResumo(f.getId(), f.getNomeResponsavel(), f.getTelefoneMascarado(),
-                    f.getEndereco(), ultimaRetirada == null, ultimaRetirada);
+                    bairroDe(f.getEndereco()), ultimaRetirada == null, ultimaRetirada);
+        }
+
+        static String bairroDe(String endereco) {
+            if (endereco == null) {
+                return "";
+            }
+            int i = endereco.lastIndexOf(" - ");
+            return i >= 0 ? endereco.substring(i + 3).trim() : "";
         }
     }
 
