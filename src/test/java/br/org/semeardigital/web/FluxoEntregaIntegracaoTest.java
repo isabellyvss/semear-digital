@@ -67,7 +67,17 @@ class FluxoEntregaIntegracaoTest {
 
         mvc.perform(get("/api/familias").param("busca", "Marcos"))
                 .andExpect(jsonPath("$[0].disponivel").value(false))
-                .andExpect(jsonPath("$[0].telefone").value("(11) 9****-7712"));
+                .andExpect(jsonPath("$[0].telefone").value("(11) 9****-7712"))
+                .andExpect(jsonPath("$[0].bairro").value("Jd. Cristiane"));
+    }
+
+    @Test
+    @WithMockUser(username = "voluntario", roles = "VOLUNTARIO")
+    void buscaPelosUltimosDigitosDoTelefone() throws Exception {
+        mvc.perform(get("/api/familias").param("busca", "0387"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].nomeResponsavel").value("Mariana Lopes"));
     }
 
     @Test
